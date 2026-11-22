@@ -221,9 +221,9 @@ def big_card(s, x, y, w, h, head, num, sub, fill=CARD):
 def s_sum(prs):
     s = blank(prs)
     frame(s, "摘要", "一鍵填表，人只看標黃格", 2, "金額為假設，待業師確認（算法見第 10 頁）。實測：11/06 12:00–13:00 四台，現行程式重跑。")
-    cards = [("問題痛點與價值", "每年省 27 萬", "重點時段；擴到全天四台每年省 252 萬"),
+    cards = [("問題痛點與價值", "每年省 28 萬", "重點時段；擴到全天四台每年省 261 萬"),
              ("核心解決方案", "一鍵全自動", "四台側錄填回原表；新聞部主導"),
-             ("驗證結果評估", "四項全達標", "換題 0.868、廣告 0.952、44 分鐘")]
+             ("驗證結果評估", "四項全達標", "換題 0.923、廣告 0.952、約 1 小時完成")]
     for i, (h, n, sub) in enumerate(cards):
         x = 0.67 + i * 4.06
         box(s, x, 1.85, 3.86, 1.75, SOFTRED if i == 2 else CARD, BORDER, 0.08)
@@ -231,9 +231,9 @@ def s_sum(prs):
         text(s, x + 0.2, 2.25, 3.5, 0.65, n, 26, True, INK)
         text(s, x + 0.2, 2.95, 3.5, 0.55, sub, 12, False, INK)
     text(s, 0.67, 3.8, 8, 0.3, "企業五項評選指標", 13, True, RED)
-    crit = [("準確", "換題 0.868、廣告 0.952", "p.9"), ("穩定", "只讀主標題；10 種訊號認包框；鏡位切換不算換題", "p.6・7・8"),
+    crit = [("準確", "換題 0.923、廣告 0.952", "p.9"), ("穩定", "只讀主標題；10 種訊號認包框；鏡位切換不算換題", "p.6・7・8"),
             ("可交付", "原表格式不變，收視率欄不動", "p.9"), ("可驗證", "每格附畫面與依據；複查版標黃", "p.9"),
-            ("可擴充", "全天四台每年省 252 萬；換台框一次", "p.5・10")]
+            ("可擴充", "全天四台每年省 261 萬；換台框一次", "p.5・10")]
     w = 2.34
     for i, (k, d, pg) in enumerate(crit):
         x = 0.67 + i * (w + 0.075)
@@ -463,7 +463,7 @@ def s_res(prs):
     text(s, 0.67, 1.85, 5, 0.28, "實測對目標", 13, True, RED)
     cd = CategoryChartData()
     cd.categories = ["換題準確度", "廣告準確度"]
-    cd.add_series("實測", (0.868, 0.952))
+    cd.add_series("實測", (0.923, 0.952))
     cd.add_series("目標", (0.85, 0.90))
     gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(0.67), Inches(2.15), Inches(4.4), Inches(1.95), cd)
     ch = gf.chart
@@ -488,7 +488,7 @@ def s_res(prs):
     va.has_major_gridlines = False
     ch.category_axis.reverse_order = True
     label_box(s, 0.67, 4.2, 2.1, 0.5, "填寫率 100%", SOFT, None, 12, True, INK, radius=0.06)
-    label_box(s, 2.97, 4.2, 2.1, 0.5, "44 分鐘完成", SOFT, None, 12, True, INK, radius=0.06)
+    label_box(s, 2.97, 4.2, 2.1, 0.5, "約 1 小時完成", SOFT, None, 12, True, INK, radius=0.06)
     label_box(s, 0.67, 4.85, 4.4, 0.85, [[("加權總分　", {"size": 13}), ("100", {"size": 28, "bold": True})]], RED, None, 12, False, "FFFFFF", radius=0.08)
     text(s, 0.67, 5.85, 4.4, 1.0, ["取捨：多跑語音換準確度", "下一步：開啟 RAG 與 ML"], 11.5, True, INK, space=3)
     pic(s, "excel_annot.png", 5.35, 1.9, w=3.6)
@@ -503,7 +503,7 @@ def s_res(prs):
 
 def s_plan(prs):
     s = blank(prs)
-    frame(s, "5.1 前 90 天・5.2 潛在問題分析與預防・5.3 人與關係", "Q5：一台 Mac 跟得上全天；90 天達標才擴大", 10, "一台 Mac 處理一小時四台約 44 分鐘，全天約 17.6 小時。時程為提案設定。")
+    frame(s, "5.1 前 90 天・5.2 潛在問題分析與預防・5.3 人與關係", "Q5：一台 Mac 跟得上全天；90 天達標才擴大", 10, "一台 Mac 處理一小時四台約 1 小時（實跑為準）。時程為提案設定。")
     qtag(s, "Q5")
     lanes = [("前 30 天", "四台答案、統一記法", "一致性 ≥ 0.8"), ("到 60 天", "午間與人工並行", "準確度 ≥ 0.80"), ("到 90 天", "擴到晚間與全天", "準確度 ≥ 0.85")]
     lw = 3.92
@@ -589,7 +589,7 @@ def n_value(prs):
     text(s, 4.6, 1.82, 4, 0.25, "1.4 每年成本（萬）", 11, True, RED)
     cd = CategoryChartData()
     cd.categories = ["現況人工", "導入後"]
-    cd.add_series("萬元", (38.6, 11.4))
+    cd.add_series("萬元", (38.6, 10.4))
     gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(4.6), Inches(2.1), Inches(3.9), Inches(2.4), cd)
     ch = gf.chart
     ch.has_title = False
@@ -606,7 +606,7 @@ def n_value(prs):
     va.visible = False
     va.has_major_gridlines = False
     va.minimum_scale, va.maximum_scale = 0, 45
-    text(s, 4.6, 4.5, 3.9, 0.5, "每年省 27.2 萬；擴到全天省 252.3 萬（算法見第 10 頁）。維持現狀：收視掉點算給錯新聞。", 9.5, False, INK)
+    text(s, 4.6, 4.5, 3.9, 0.5, "每年省 28.2 萬；擴到全天省 260.6 萬（算法見第 10 頁）。維持現狀：收視掉點算給錯新聞。", 9.5, False, INK)
     text(s, 8.8, 1.82, 4, 0.25, "2.2 指標權重", 11, True, RED)
     cd = CategoryChartData()
     cd.categories = ["換題準確度 ≥0.85", "廣告準確度 ≥0.90", "自動填寫率 100%", "處理時間 隔日 9 點前"]
@@ -784,7 +784,7 @@ def n_change(prs):
     x, w = 9.0, 3.67
     text(s, x, 1.82, w, 0.25, "五字標", 12, True, RED)
     flow = [("來源", "這則的主標題＋語音"), ("AI 指令", "4–6 字，濃縮人、事、地；不硬切前五字；未定論不寫成定論"), ("RAG", "知識庫找最像的 3 筆三立寫法當範例"),
-            ("逐字檢查", "每個字要在來源找得到；社會新聞要有地點；「疑似、涉嫌」要保留"), ("沒過", "重寫一次；再沒過改用規則濃縮並標黃")]
+            ("檢查", "先驗事實依據與主要事件，再驗詞語完整與字數；缺地點只在影響辨識時提示；「疑似、涉嫌」要保留"), ("沒過", "帶原因重寫最多 2 次；仍不行用詞界備援，標「建議回查」")]
     y = 2.15
     for i, (a, b) in enumerate(flow):
         hh = 0.72 if i in (1, 3) else 0.5
@@ -798,7 +798,7 @@ def n_change(prs):
 
 def n_result(prs):
     s = blank(prs)
-    frame(s, "4.1 結果・4.2 結論", "Q4 原格式交付，全達標", 9, "對照答案：TVBS-N 人工標註，逐分鐘比對；11/06 四台以現行程式重跑（測試段換題 0.897）。Excel 為實際產出節錄。")
+    frame(s, "4.1 結果・4.2 結論", "Q4 原格式交付，全達標", 9, "對照答案：TVBS-N 單人初標，逐分鐘比對；準確度僅限 TVBS。標黃以「建議回查」計。Excel 為實際產出節錄。")
     qtag(s, "Q4")
     text(s, 0.67, 1.82, 6, 0.25, "產出的「12監看」", 12, True, RED)
     pic(s, "excel_annot.png", 0.67, 2.12, w=5.6)
@@ -811,7 +811,7 @@ def n_result(prs):
     text(s, x, 1.82, 3, 0.25, "4.1 實測", 12, True, RED)
     cd = CategoryChartData()
     cd.categories = ["換題準確度", "廣告準確度"]
-    cd.add_series("實測", (0.868, 0.952))
+    cd.add_series("實測", (0.923, 0.952))
     cd.add_series("目標", (0.85, 0.90))
     gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED, Inches(x), Inches(2.1), Inches(3.2), Inches(1.9), cd)
     ch = gf.chart
@@ -835,7 +835,7 @@ def n_result(prs):
     va.visible = False
     va.has_major_gridlines = False
     ch.category_axis.reverse_order = True
-    for i, (a, b) in enumerate([("100%", "自動填寫率"), ("44 分", "一台 Mac 處理完")]):
+    for i, (a, b) in enumerate([("100%", "自動填寫率"), ("約 1 小時", "一台 Mac 處理完")]):
         label_box(s, x + i * 1.62, 4.1, 1.55, 0.7, [[(a, {"bold": True, "size": 15, "color": RED})], [(b, {"size": 9})]], SOFT, None, 10, False, INK, radius=0.05, pad=0.03)
     label_box(s, x, 4.92, 3.2, 0.6, [[("加權總分　", {"size": 11}), ("100 ／ 100", {"size": 18, "bold": True})]], RED, None, 11, False, "FFFFFF", radius=0.06)
     text(s, x, 5.65, 3.2, 0.25, "4.2 取捨", 12, True, RED)
@@ -850,20 +850,20 @@ def n_result(prs):
 
 def n_plan(prs):
     s = blank(prs)
-    frame(s, "落地效益・5.1 90 天・5.2 風險・5.3 人", "Q5 擴到全天，每年省 252 萬", 10, "假設待業師確認：時薪 235（基本時薪 196 加雇主負擔）；人工每 1 小時四台 1.5 人時；導入後每小時影片複查約 15 分（30 格 × 30 秒）；維運每月 8 小時 × 500 元＋電費。")
+    frame(s, "落地效益・5.1 90 天・5.2 風險・5.3 人", "Q5 擴到全天，每年省 261 萬", 10, "假設待業師確認：時薪 235（基本時薪 196 加雇主負擔）；人工每 1 小時四台 1.5 人時；導入後每小時影片複查約 12.5 分（建議回查 25 格 × 30 秒，階段 A 重播）；維運每月 8 小時 × 500 元＋電費。")
     qtag(s, "Q5")
     text(s, 0.67, 1.82, 8, 0.25, "落地效益（萬元／年）", 12, True, RED)
     rows = [("改善項目", "現況與算法", "現況", "導入後", "每年省"),
-            ("重點時段 3 小時／日", "3 時 × 1.5 人時 × 365 × 235", "38.6", "複查 0.75 時／日＋維運 5 萬 = 11.4", "27.2"),
-            ("擴到全天四台", "24 時 × 1.5 人時（約 5 人輪班）", "308.8", "一台 Mac＋複查 6 時／日 = 56.5", "252.3"),
+            ("重點時段 3 小時／日", "3 時 × 1.5 人時 × 365 × 235", "38.6", "複查 0.63 時／日＋維運 5 萬 = 10.4", "28.2"),
+            ("擴到全天四台", "24 時 × 1.5 人時（約 5 人輪班）", "308.8", "一台 Mac＋複查 5 時／日＋維運 5 萬 = 48.2", "260.6"),
             ("換台、加時段", "人工每多 1 小時／日 +12.9 萬", "+12.9", "改設定檔、框一次標題列位置", "不加人"),
             ("收視檢討", "錯一分鐘就算錯新聞", "—", "台別×分鐘自動對齊", "非量化")]
     table(s, 0.67, 2.12, [1.85, 2.75, 0.85, 2.95, 0.9], [0.32] + [0.44] * 4, rows, size=10, hl_rows=(2,))
-    text(s, 0.67, 4.25, 9.3, 0.3, [[("一次成本：", {"bold": True}), ("Mac 一台約 3 萬，重點時段約 1.3 個月回本；全部本機，不用雲端 API。", {})]], 10, False, INK)
+    text(s, 0.67, 4.25, 9.3, 0.3, [[("一次成本：", {"bold": True}), ("Mac 一台約 3 萬，重點時段約 1.3 個月回本；標黃數會隨資料變動；全部本機，不用雲端 API。", {})]], 10, False, INK)
     cd = CategoryChartData()
     cd.categories = ["重點時段", "全天四台"]
     cd.add_series("現況人工", (38.6, 308.8))
-    cd.add_series("導入後", (11.4, 56.5))
+    cd.add_series("導入後", (10.4, 48.2))
     gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(9.75), Inches(1.85), Inches(2.92), Inches(2.7), cd)
     ch = gf.chart
     ch.has_title = False
