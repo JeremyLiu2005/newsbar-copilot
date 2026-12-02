@@ -70,6 +70,8 @@ def post(url, body):
 def test_page_and_inputs(app):
     code, ctype, body = get(app + "/")
     assert code == 200 and "text/html" in ctype and "開始分析".encode() in body
+    for field in ('id="fx-val" aria-label=', 'id="fx-type" aria-label=', 'id="fx-note" aria-label='):
+        assert field.encode() in body  # review-panel fields have names, not placeholders only
     inp = json.loads(get(app + "/api/inputs")[2])
     assert inp["guess"]["tvbs"] == "tvbs.ts" and inp["template"] == "template.xlsx"
 

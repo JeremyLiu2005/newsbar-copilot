@@ -204,9 +204,9 @@ function evidence(seg){
     ${i.judge?`<div><div class="k">LLM 初判（地端模型，僅供參考，不會寫進表格）</div><div class="v"><b>${esc(JV[i.judge.verdict]||i.judge.verdict)}</b>${i.judge.reason?'：'+esc(i.judge.reason):''}${i.judge.prev?`<br><span class="note">前一則：${esc(i.judge.prev)}</span>`:''}</div></div>`:''}
     <div class="fix"><div class="k">人工複查：${c.m.slice(0,2)}:${c.m.slice(2)} 這一格目前寫「<b>${esc(c.v)||'（空白）'}</b>」</div>
       <div class="row2"><label><input type="radio" name="vd" value="ok"> 對</label><label><input type="radio" name="vd" value="fix"> 錯，改成</label>
-        <input type="text" id="fx-val" value="${esc(FIX[ch+c.m]?.correct??c.v)}" placeholder="正確寫法（空白＝這格不該填）"></div>
-      <div class="row2"><select id="fx-type"><option value="">錯誤類型</option>${ETYPES.map(t=>`<option ${FIX[ch+c.m]?.error_type===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
-        <input type="text" id="fx-note" placeholder="備註（選填）" value="${esc(FIX[ch+c.m]?.note||'')}">
+        <input type="text" id="fx-val" aria-label="正確寫法" value="${esc(FIX[ch+c.m]?.correct??c.v)}" placeholder="正確寫法（空白＝這格不該填）"></div>
+      <div class="row2"><select id="fx-type" aria-label="錯誤類型"><option value="">錯誤類型</option>${ETYPES.map(t=>`<option ${FIX[ch+c.m]?.error_type===t?'selected':''}>${esc(t)}</option>`).join('')}</select>
+        <input type="text" id="fx-note" aria-label="備註" placeholder="備註（選填）" value="${esc(FIX[ch+c.m]?.note||'')}">
         <button id="fx-save">儲存</button>${FIX[ch+c.m]?'<button class="ghost" id="fx-del">撤銷</button>':''}</div>
       <p class="err" id="fx-err" hidden></p>
       ${FIX[ch+c.m]?`<p class="note">已由 ${esc(FIX[ch+c.m].reviewer)} 於 ${esc(FIX[ch+c.m].reviewed_at.replace('T',' ').slice(0,16))} 標為「${FIX[ch+c.m].verdict==='fix'?'錯，改成 '+(FIX[ch+c.m].correct||'（空白）'):'對'}」</p>`:''}</div>`;
